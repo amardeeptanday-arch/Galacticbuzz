@@ -45,3 +45,27 @@ Collected from the client (Amardeep Tanday, founder) across this project. "Galac
 - An optional secondary page for businesses that want to *hire* a vendor ("Find a partner": accounting, data, AI or SaaS firm), linked only from the footer and Contact.
 - Honest visuals: product-style mock-ups are fine, but sample data must be labelled "Example".
 - Visitors: B2B founders and revenue leaders in the US, UK, UAE and Australia, plus job candidates for Work With Us.
+
+## Update: shared chat with the client's colleague Vidhi (latest, overrides earlier where they conflict)
+
+**Live state**
+- galacticbuzz.io runs the v1 theme (dark design). Customizer values entered: public email hello@galacticbuzz.io; form submissions to **amardeep@galacticbuzz.io AND amit@galacticbuzz.io** (two recipients); phones **+91 94262 47111** and **+91 95588 38108**; Calendly **https://calendly.com/galacticbuzz/meet**; LinkedIn **https://www.linkedin.com/company/galactic-buzz/**.
+- galacticbuzz.online (the OLD site) now shows a temporary "we're revamping, moving domains" page. Don't touch it.
+- v1 bug: "Send form submissions to" accepted only one email, and WordPress mangles a comma list. **v2 must accept several comma-separated recipients and email each one.**
+
+**Client feedback on the current site and the attempted redesigns**
+- "The current one is a bit scattered. A lot of things are not done properly."
+- "In the emailing part, you need to make them understand how we set up the whole process and how we are different than everybody. Make it creative, not like 'we give you x number of meetings' and blah blah blah." The same applies to every channel: **explain the system and the craft**, not vanity numbers.
+- "This looks very surface-level." They want depth: show how the work actually happens.
+- "Change the colour palette to yellow, like the previous one." Also asked for a **light yellow** palette.
+- A redesign done in another Claude chat (yellow #F5C518 with Syne and Inter, "extended GTM team", "conversation-first calling", "engineered outreach", "No bots. No black box." trust line, a "What you see every week / Full visibility / No black box" dashboard, a week-by-week timeline, phase cards, 3 anonymised case studies, an 8-question FAQ, a Join the Team section) was judged **"not doing it"**. Some phrases are good ("No bots. No black box.", "conversation-first calling", "engineered outreach", full visibility); its execution was not.
+
+**Brand assets** (in `inputs/references/`)
+- Old-site yellow: **#FFD800**, text #242424, a dark brown #2F2207.
+- Logo: two teal pendant lamps (#1F5A6B / #2E7A8C) with red cords (#F23B2E) on a yellow circle (#F7C230), with "GALACTIC BUZZ" set in heavy bold caps. Files: `logo-Logo-6.png` (icon + wordmark, 875px), `logo-Logo-10.png` (icon only, 1063px), `logo-cropped-Logo-2.png` (512px). Use the icon in the header and favicon. The light-bulb or lamp metaphor ("we light up your pipeline", "illuminate") is available but optional; don't make it cheesy.
+- The old site positioned them as a "Growth Partner for CPA, CFO, and Fintech firms" (LinkedIn lead generation, SEO, email marketing, content and branding). Accounting and finance firms are a core vertical.
+
+**Design references the client chose** (screenshots in `inputs/references/`)
+- **todayistheday.studio** ("Content studio for startups and founders"): near-white dotted-grid background, floating dark pill navigation, huge heavy uppercase display headline (Integral CF), small trusted-by line, two buttons (black pill and outline pill), a logo wall, tilted floating quote cards at the hero edges, dark video and work cards.
+- **studio.uiwiki.co** ("Design for teams that move fast"): white background, left-aligned big headline with one **italic serif accent phrase** (Newsreader italic) inside a grotesk headline (Hanken Grotesk), a short subline, a black pill "Book a call" button, an avatar stack with "150+ reviews", and a right-hand **masonry grid of rich product and lifestyle images**. Generous whitespace, small uppercase letter-spaced nav.
+- Common thread: light, high-contrast black type, confident and premium startup studio feel, visuals doing the talking, very little decoration. Neither looks childish.
