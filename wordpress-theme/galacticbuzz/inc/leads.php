@@ -118,8 +118,8 @@ function gb_handle_lead() {
 		update_post_meta( $post_id, 'gb_form', $label );
 	}
 
-	$to      = gb_mod( 'lead_email' );
-	$to      = is_email( $to ) ? $to : get_option( 'admin_email' );
+	$to      = gb_email_list( gb_mod( 'lead_email' ) );
+	$to      = $to ? $to : array( get_option( 'admin_email' ) );
 	$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 	if ( $email ) {
 		$headers[] = 'Reply-To: ' . ( $name ? str_replace( array( "\r", "\n", '<', '>' ), '', $name ) . ' ' : '' ) . '<' . $email . '>';

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GB_VERSION', '1.0.0' );
+define( 'GB_VERSION', '1.0.1' );
 
 require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/team.php';

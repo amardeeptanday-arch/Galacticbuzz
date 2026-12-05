@@ -8,6 +8,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Comma-separated email list: keeps each valid address, drops the rest.
+ */
+function gb_email_list( $value ) {
+	$out = array();
+	foreach ( preg_split( '/[\s,;]+/', (string) $value ) as $part ) {
+		$part = sanitize_email( $part );
+		if ( $part && is_email( $part ) && ! in_array( $part, $out, true ) ) {
+			$out[] = $part;
+		}
+	}
+	return $out;
+}
+
+function gb_sanitize_email_list( $value ) {
+	return implode( ', ', gb_email_list( $value ) );
+}
+
+/**
+ * v1.0.0 saved "a@site.io, b@site.io" as the single broken address
+ * "a@site.ioBsite.io". Turn that back into the two real addresses, once.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'gb_fix_lead_email_101' ) ) {
+		return;
+	}
+	$stored = (string) get_theme_mod( 'gb_lead_email', '' );
+	if ( preg_match( '/^([^@,\s]+)@([a-z0-9-]+)\.([a-z]{2,})([a-z0-9._-]+?)\2\.\3$/i', $stored, $m ) ) {
+		set_theme_mod( 'gb_lead_email', $m[1] . '@' . $m[2] . '.' . $m[3] . ', ' . $m[4] . '@' . $m[2] . '.' . $m[3] );
+	}
+	update_option( 'gb_fix_lead_email_101', 1 );
+} );
+
 function gb_mod_defaults() {
 	return array(
 		'contact_email' => 'hello@galacticbuzz.io',
@@ -29,7 +62,7 @@ add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'gb_contact', array( 'title' => 'Contact & booking', 'panel' => 'gb' ) );
 	$fields = array(
 		'contact_email' => array( 'Public email address', 'Shown on the Contact page.', 'email' ),
-		'lead_email'    => array( 'Send form submissions to', 'Leave empty to use the site admin email. Every submission is also saved under Leads.', 'email' ),
+		'lead_email'    => array( 'Send form submissions to', 'One or more addresses, separated by commas. Leave empty to use the site admin email. Every submission is also saved under Leads.', 'emails' ),
 		'phone'         => array( 'Phone / WhatsApp', 'Leave empty to hide it.', 'text' ),
 		'linkedin'      => array( 'Company LinkedIn URL', 'Leave empty to hide it.', 'url' ),
 		'booking_url'   => array( 'Calendly or Cal.com link', 'When set, the Contact page shows your live booking calendar. When empty, visitors pick a preferred time and you confirm by email.', 'url' ),
@@ -39,7 +72,7 @@ add_action( 'customize_register', function ( $wp ) {
 	foreach ( $fields as $key => $f ) {
 		$wp->add_setting( 'gb_' . $key, array(
 			'default'           => gb_mod_defaults()[ $key ] ?? '',
-			'sanitize_callback' => 'email' === $f[2] ? 'sanitize_email' : ( 'url' === $f[2] ? 'esc_url_raw' : 'sanitize_text_field' ),
+			'sanitize_callback' => 'emails' === $f[2] ? 'gb_sanitize_email_list' : ( 'email' === $f[2] ? 'sanitize_email' : ( 'url' === $f[2] ? 'esc_url_raw' : 'sanitize_text_field' ) ),
 		) );
 		$wp->add_control( 'gb_' . $key, array(
 			'label'       => $f[0],

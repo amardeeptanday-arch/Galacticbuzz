@@ -7,7 +7,7 @@ This is everything needed to edit and redeploy **galacticbuzz.io**. The site is 
 ```
 galacticbuzz-source/
 ├── EDITING-GUIDE.md            ← this file
-├── galacticbuzz.zip            ← current version, ready to upload as-is (v1.0.0)
+├── galacticbuzz.zip            ← current version, ready to upload as-is (v1.0.1)
 ├── theme/galacticbuzz/         ← THE LIVE SITE. Edit these files.
 │   ├── style.css               theme header (name, version)
 │   ├── functions.php           setup, fonts and scripts, helper functions
